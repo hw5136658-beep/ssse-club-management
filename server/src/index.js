@@ -58,16 +58,23 @@ app.get('/api/health', (req, res) => {
 
 // Network information for cross-device access (Mobile phones, tablets, public internet)
 app.get('/api/network-info', (req, res) => {
+  const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'http';
+  const host = req.headers['x-forwarded-host'] || req.get('host');
+  const originFromReq = host ? `${protocol}://${host}` : null;
+  const isCloudHost = originFromReq && !originFromReq.includes('localhost') && !originFromReq.includes('127.0.0.1');
+
   const ips = getLocalIpAddresses();
   const primaryIp = ips[0] || 'localhost';
-  const publicUrl = getTunnelUrl();
+  const publicUrl = isCloudHost ? originFromReq : getTunnelUrl();
+  const networkUrl = isCloudHost ? originFromReq : (publicUrl || `http://${primaryIp}:${PORT}`);
+
   res.json({
     port: PORT,
     ips,
     primaryIp,
     publicUrl,
     localUrl: `http://localhost:${PORT}`,
-    networkUrl: publicUrl || `http://${primaryIp}:${PORT}`,
+    networkUrl,
     allUrls: [
       ...(publicUrl ? [publicUrl] : []),
       ...ips.map(ip => `http://${ip}:${PORT}`)
