@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: campuspulse-ssse
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: PORT
+        value: 5000
