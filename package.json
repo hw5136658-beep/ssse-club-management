@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node server/src/index.js",
-    "build": "npm install --prefix server && npm install --prefix client && npm run --prefix client build",
+    "build": "npm install && npm install --prefix server && npm install --prefix client && npm run --prefix client build",
     "dev": "node start-dev.js",
     "online": "node server/src/index.js",
     "tunnel": "server\\bin\\cloudflared.exe tunnel --url http://127.0.0.1:5000",
