@@ -37,7 +37,8 @@ export default function PresidentStudio({
   clubs = [], 
   initialClubId = null,
   onRefreshData,
-  onResetSeed 
+  onResetSeed,
+  onDeleteClub
 }) {
   const isAdmin = currentUser?.role === 'admin';
 
@@ -521,6 +522,19 @@ export default function PresidentStudio({
                         >
                           <Key size={13} /> Edit Password & Email
                         </button>
+                        {isAdmin && onDeleteClub && (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await onDeleteClub(c);
+                              loadAllCredentials();
+                            }}
+                            className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold border border-rose-200 transition-colors flex items-center gap-1 cursor-pointer"
+                            title="Delete Club (Dean Only)"
+                          >
+                            <Trash2 size={13} /> Delete
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -940,6 +954,29 @@ export default function PresidentStudio({
               {profileSaving ? 'Saving Changes...' : 'Save Profile Changes'}
             </button>
           </div>
+
+          {isAdmin && onDeleteClub && (
+            <div className="mt-6 p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 className="text-xs font-extrabold text-rose-900 uppercase tracking-wider">
+                  Dean Only • Danger Zone
+                </h4>
+                <p className="text-[11px] text-rose-700 mt-0.5">
+                  Permanently delete <strong>{selectedClub.name}</strong> along with all its events, members, and registrations.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  await onDeleteClub(selectedClub);
+                  loadAllCredentials();
+                }}
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+              >
+                <Trash2 size={14} /> Delete Club
+              </button>
+            </div>
+          )}
         </form>
       )}
 

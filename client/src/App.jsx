@@ -153,6 +153,27 @@ export default function App() {
     setActiveTab('studio');
   };
 
+  const handleDeleteClub = async (club) => {
+    if (user?.role !== 'admin' || !club) return;
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete "${club.name}"?\n\nThis will also remove all members, events, registrations, and announcements for this club.`
+    );
+    if (!confirmed) return;
+
+    try {
+      await api.clubs.delete(club.id);
+      if (selectedClubDetail?.id === club.id) {
+        setSelectedClubDetail(null);
+      }
+      if (studioTargetClubId === club.id) {
+        setStudioTargetClubId(null);
+      }
+      await refreshAllData();
+    } catch (err) {
+      alert(err.message || 'Failed to delete club');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
       {/* Top Navbar */}
@@ -180,6 +201,7 @@ export default function App() {
                 currentUser={user}
                 onSelectClub={(club) => setSelectedClubDetail(club)}
                 onOpenAddClub={() => setIsAddClubOpen(true)}
+                onDeleteClub={handleDeleteClub}
                 stats={overviewStats}
               />
             )}
@@ -224,6 +246,7 @@ export default function App() {
                   initialClubId={studioTargetClubId}
                   onRefreshData={refreshAllData}
                   onResetSeed={handleResetSeed}
+                  onDeleteClub={handleDeleteClub}
                 />
               ) : (
                 <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-xs max-w-lg mx-auto my-8">
@@ -275,6 +298,7 @@ export default function App() {
         currentUser={user}
         onRegisterEvent={handleRegisterEvent}
         onOpenStudio={handleOpenStudio}
+        onDeleteClub={handleDeleteClub}
       />
 
       <TicketModal

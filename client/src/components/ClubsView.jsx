@@ -10,14 +10,16 @@ import {
   Sparkles,
   ChevronRight,
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  Trash2
 } from 'lucide-react';
 
 export default function ClubsView({ 
   clubs = [], 
   currentUser, 
   onSelectClub, 
-  onOpenAddClub, 
+  onOpenAddClub,
+  onDeleteClub,
   stats = {} 
 }) {
   const [search, setSearch] = useState('');
@@ -169,6 +171,20 @@ export default function ClubsView({
                     <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[10px] font-bold flex items-center gap-1 shadow-xs">
                       <Crown size={11} /> Your Club
                     </span>
+                  )}
+
+                  {isAdmin && onDeleteClub && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteClub(club);
+                      }}
+                      title="Delete Club (Dean Only)"
+                      className={`absolute top-3 ${isUserPresident ? 'right-24' : 'right-3'} p-1.5 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white shadow-md backdrop-blur-xs transition-all cursor-pointer`}
+                    >
+                      <Trash2 size={14} />
+                    </button>
                   )}
 
                   {/* Club Logo Avatar */}

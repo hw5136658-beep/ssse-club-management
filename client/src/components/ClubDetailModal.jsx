@@ -30,7 +30,8 @@ export default function ClubDetailModal({
   clubId, 
   currentUser, 
   onRegisterEvent,
-  onOpenStudio 
+  onOpenStudio,
+  onDeleteClub
 }) {
   const [club, setClub] = useState(null);
   const [members, setMembers] = useState([]);
@@ -89,6 +90,7 @@ export default function ClubDetailModal({
 
   if (!isOpen || !club) return null;
 
+  const isAdmin = currentUser?.role === 'admin';
   const isManager = club.isPresidentOrAdmin;
   const isMember = !!club.userMembership;
 
@@ -213,7 +215,7 @@ export default function ClubDetailModal({
             </div>
 
             {/* Quick Action Button */}
-            <div>
+            <div className="flex items-center gap-2 flex-wrap">
               {isManager ? (
                 <button
                   onClick={() => {
@@ -232,6 +234,17 @@ export default function ClubDetailModal({
                   <UserPlus size={14} className="text-indigo-600" /> Apply to Join Club
                 </button>
               ) : null}
+
+              {isAdmin && onDeleteClub && (
+                <button
+                  type="button"
+                  onClick={() => onDeleteClub(club)}
+                  title="Delete Club (Dean Only)"
+                  className="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-lg transition-all cursor-pointer"
+                >
+                  <Trash2 size={14} /> Delete Club
+                </button>
+              )}
             </div>
           </div>
         </div>
