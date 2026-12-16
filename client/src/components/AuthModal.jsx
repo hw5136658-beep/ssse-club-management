@@ -214,7 +214,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
                   onClick={() => handleQuickFill('admin@college.edu', 'admin123')}
                   className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[10px] font-bold rounded-lg border border-amber-200"
                 >
-                  👑 Dean Admin
+                  👑 DEAN SSSE
                 </button>
                 <button
                   type="button"

@@ -22,7 +22,7 @@ export function seedDatabase() {
 
   // 1. Create Users
   const users = [
-    { name: 'Dr. Alok Mathur (Dean)', email: 'admin@college.edu', password: adminPass, role: 'admin', dept: 'Administration', year: 'Faculty', roll: 'FAC001', phone: '+91 98231 00001' },
+    { name: 'DEAN SSSE', email: 'admin@college.edu', password: adminPass, role: 'admin', dept: 'Administration', year: 'Faculty', roll: 'FAC001', phone: '+91 98231 00001' },
     
     // Official Club President Login Accounts
     { name: 'Aryan Sharma (President)', email: 'codecraft@college.edu', password: presPass, role: 'president', dept: 'Computer Science', year: '3rd Year', roll: '22CS104', phone: '+91 98231 11001' },
