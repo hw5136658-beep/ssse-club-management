@@ -143,7 +143,7 @@ try {
 // Bind to 0.0.0.0 so that any phone, tablet, or PC on any network can open the app!
 app.listen(PORT, '0.0.0.0', () => {
   const ips = getLocalIpAddresses();
-  const publicUrl = getTunnelUrl() || startTunnel(PORT);
+  const publicUrl = !process.env.RENDER ? startTunnel(PORT) : null;
 
   console.log(`\n===============================================================`);
   console.log(`🚀 College Club & Event Management Server is LIVE!`);

@@ -13,30 +13,7 @@ const tunnelUrlFile = path.join(rootDir, 'tunnel_url.txt');
 let currentTunnelUrl = null;
 let tunnelProcess = null;
 
-// Check if a saved URL already exists in tunnel_url.txt
-if (fs.existsSync(tunnelUrlFile)) {
-  try {
-    const saved = fs.readFileSync(tunnelUrlFile, 'utf8').trim();
-    if (saved.startsWith('https://')) {
-      currentTunnelUrl = saved;
-    }
-  } catch (e) {
-    // ignore
-  }
-}
-
 export function getTunnelUrl() {
-  // Always check file first in case an external tunnel wrote to it
-  if (fs.existsSync(tunnelUrlFile)) {
-    try {
-      const saved = fs.readFileSync(tunnelUrlFile, 'utf8').trim();
-      if (saved.startsWith('https://')) {
-        currentTunnelUrl = saved;
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
   return currentTunnelUrl;
 }
 
